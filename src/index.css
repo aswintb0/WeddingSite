@@ -67,7 +67,7 @@
     0 2px 8px -2px rgba(182, 138, 62, 0.09);
 }
 
-/* Subtle floating animation for Nilavilakku flame & ambient petals */
+/* Subtle floating animation for Nilavilakku flame */
 @keyframes flameFlicker {
   0%, 100% {
     transform: scaleY(1) scaleX(1);
@@ -84,25 +84,152 @@
   animation: flameFlicker 2.6s ease-in-out infinite;
 }
 
-@keyframes petalFall {
+/* Gentle swaying flower & petal fall */
+@keyframes flowerFall {
   0% {
-    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
     opacity: 0;
   }
-  12% {
-    opacity: 0.55;
+  10% {
+    opacity: var(--max-opacity, 0.85);
   }
-  85% {
-    opacity: 0.45;
+  35% {
+    transform: translate3d(var(--sway, 34px), 32vh, 0) rotate(110deg);
+  }
+  70% {
+    transform: translate3d(calc(var(--sway, 34px) * -0.7), 68vh, 0) rotate(240deg);
+    opacity: var(--max-opacity, 0.85);
   }
   100% {
-    transform: translate3d(28px, 102vh, 0) rotate(220deg);
+    transform: translate3d(var(--sway, 24px), 106vh, 0) rotate(360deg);
     opacity: 0;
   }
 }
 
-.animate-petal {
-  animation: petalFall var(--dur, 14s) linear var(--delay, 0s) infinite;
+.animate-flower {
+  animation: flowerFall var(--dur, 14s) linear var(--delay, 0s) infinite;
+}
+
+/* Butterfly wingbeat + organic flight paths */
+@keyframes wingBeat {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: scaleX(0.28) scaleY(1.04);
+  }
+}
+
+.animate-wing {
+  transform-origin: center center;
+  animation: wingBeat var(--flap, 0.34s) ease-in-out infinite;
+}
+
+@keyframes butterflyRoamA {
+  0% {
+    transform: translate3d(-12vw, 72vh, 0) rotate(18deg) scale(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.92;
+  }
+  30% {
+    transform: translate3d(24vw, 48vh, 0) rotate(-12deg) scale(1);
+  }
+  55% {
+    transform: translate3d(56vw, 56vh, 0) rotate(14deg) scale(0.95);
+  }
+  80% {
+    transform: translate3d(84vw, 24vh, 0) rotate(-16deg) scale(1.02);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(112vw, 12vh, 0) rotate(10deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes butterflyRoamB {
+  0% {
+    transform: translate3d(110vw, 30vh, 0) rotate(-22deg) scale(0.88);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  35% {
+    transform: translate3d(74vw, 42vh, 0) rotate(10deg) scale(1);
+  }
+  65% {
+    transform: translate3d(38vw, 22vh, 0) rotate(-18deg) scale(0.96);
+  }
+  88% {
+    transform: translate3d(10vw, 48vh, 0) rotate(14deg) scale(0.92);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(-14vw, 36vh, 0) rotate(-10deg) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes butterflyRoamC {
+  0% {
+    transform: translate3d(18vw, 105vh, 0) rotate(-8deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.88;
+  }
+  40% {
+    transform: translate3d(42vw, 64vh, 0) rotate(18deg) scale(0.98);
+  }
+  70% {
+    transform: translate3d(68vw, 34vh, 0) rotate(-14deg) scale(1);
+  }
+  90% {
+    transform: translate3d(86vw, 14vh, 0) rotate(8deg) scale(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(96vw, -10vh, 0) rotate(-6deg) scale(0.85);
+    opacity: 0;
+  }
+}
+
+.animate-butterfly-a {
+  animation: butterflyRoamA var(--flight-dur, 20s) ease-in-out var(--flight-delay, 0s) infinite;
+}
+
+.animate-butterfly-b {
+  animation: butterflyRoamB var(--flight-dur, 24s) ease-in-out var(--flight-delay, 5s) infinite;
+}
+
+.animate-butterfly-c {
+  animation: butterflyRoamC var(--flight-dur, 22s) ease-in-out var(--flight-delay, 10s) infinite;
+}
+
+/* Equalizer bars for playing background song */
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  transform-origin: bottom;
+  animation: eqBar 0.7s ease-in-out infinite;
+}
+.animate-eq-2 {
+  transform-origin: bottom;
+  animation: eqBar 0.55s ease-in-out 0.15s infinite;
+}
+.animate-eq-3 {
+  transform-origin: bottom;
+  animation: eqBar 0.8s ease-in-out 0.3s infinite;
 }
 
 /* Hide horizontal scrollbar in mobile snap gallery */
@@ -116,7 +243,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-flame,
-  .animate-petal {
+  .animate-flower,
+  .animate-wing,
+  .animate-butterfly-a,
+  .animate-butterfly-b,
+  .animate-butterfly-c,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3 {
     animation: none !important;
   }
 }

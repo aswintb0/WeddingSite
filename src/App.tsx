@@ -6,6 +6,7 @@ import {
   RECEPTION_EVENT,
   isReceptionRoute,
 } from './data/wedding';
+import { BackgroundMusic } from './components/BackgroundMusic';
 import { Countdown } from './components/Countdown';
 import { FloatingPetals } from './components/FloatingPetals';
 import { Gallery } from './components/Gallery';
@@ -54,6 +55,7 @@ export function App() {
   return (
     <div className="relative min-h-screen flex flex-col pb-24 md:pb-0">
       <FloatingPetals />
+      <BackgroundMusic />
 
       {/* Traditional Kerala Kasavu Top Border */}
       <div className="kasavu-border-top w-full sticky top-0 z-30" />
@@ -96,18 +98,12 @@ export function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Editorial Couple Typography */}
               <div className="lg:col-span-7 text-center lg:text-left">
-                <div className="inline-flex flex-col items-center lg:items-start">
-                  <div className="flex items-center gap-2.5 mb-3">
-                    <NilavilakkuMotif className="w-7 h-10" />
-                    <div className="text-left">
-                      <p className="font-malayalam text-xs sm:text-sm font-semibold text-[#5C1620] tracking-wide">
-                        || ശുഭവിവാഹം ||
-                      </p>
-                      <p className="text-[10px] uppercase tracking-[0.24em] text-[#8C6223] font-semibold">
-                        Kerala Hindu Marriage
-                      </p>
-                    </div>
-                  </div>
+                <div className="inline-flex items-center justify-center lg:justify-start gap-3 mb-4">
+                  <NilavilakkuMotif className="w-7 h-10 shrink-0" />
+                  <p className="font-malayalam text-sm sm:text-base font-semibold text-[#5C1620] tracking-wide">
+                    || ശുഭവിവാഹം ||
+                  </p>
+                  <NilavilakkuMotif className="w-7 h-10 shrink-0" />
                 </div>
 
                 <h1 className="font-serif-display text-4xl sm:text-6xl lg:text-[64px] font-semibold text-[#261C1A] leading-[1.04] tracking-tight">
@@ -163,9 +159,9 @@ export function App() {
                   />
                   <div className="relative overflow-hidden rounded-t-[150px] rounded-b-[22px] border-2 border-[#D9B56F]/60 shadow-xl bg-[#EADEC8] aspect-[4/5]">
                     <img
-                      src="/images/couple-hero.jpg"
+                      src={COUPLE.heroPortrait}
                       alt="Aravind T V and Sreelakshmi"
-                      className="h-full w-full object-cover object-[center_22%]"
+                      className="h-full w-full object-cover object-[center_20%]"
                     />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#241614]/85 via-[#241614]/25 to-transparent p-4 pt-12 text-center">
                       <p className="font-malayalam text-xs text-[#F5DFB0]">
@@ -201,7 +197,7 @@ export function App() {
               {showReception ? 'Celebrations of the Day' : 'Join Us for the Muhurtham'}
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#6E574E]">
-              Tap any venue photo below to open exact directions directly in Google Maps.
+              Tap any venue photo or use Google Maps &amp; Apple Maps below for directions.
             </p>
           </div>
 

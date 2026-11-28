@@ -9,6 +9,7 @@ export interface EventInfo {
   venueName: string;
   venueAddress: string;
   mapsUrl: string;
+  appleMapsUrl: string;
   imageSrc: string;
   imageAlt: string;
   startIsoLocal: string;
@@ -26,6 +27,7 @@ export interface GalleryPhoto {
   caption: string;
   tag: string;
   objectPosition?: string;
+  objectFit?: 'cover' | 'contain';
 }
 
 export const COUPLE = {
@@ -35,6 +37,8 @@ export const COUPLE = {
   dateShort: '28 · 12 · 2026',
   muhurthamIso: '2026-12-28T12:00:00+05:30',
   domain: 'aravindwedssreelakshmi.in',
+  heroPortrait: '/images/couple-palms-gaze.jpg',
+  audioSrc: '/audio/wedding-song.mp3',
 };
 
 export const MARRIAGE_EVENT: EventInfo = {
@@ -48,13 +52,14 @@ export const MARRIAGE_EVENT: EventInfo = {
   venueName: 'V. M. G. Hall',
   venueAddress: 'Mekkad, Angamaly · Nedumbassery, Ernakulam, Kerala 683585',
   mapsUrl: 'https://share.google/M6Antjmku5zcshLRa',
+  appleMapsUrl: 'https://maps.apple/p/K2wGfcbu5.bFzK',
   imageSrc: '/images/venue-marriage.jpg',
   imageAlt: 'V. M. G. Hall wedding venue illustration — tap to open Google Maps',
   startIsoLocal: '20261228T120000',
   endIsoLocal: '20261228T123000',
   calendarTitle: 'Wedding of Aravind T V & Sreelakshmi',
   calendarDetails:
-    'Kerala Hindu Marriage Muhurtham (12:00 PM – 12:30 PM) at V. M. G. Hall, Mekkad, Angamaly. Maps: https://share.google/M6Antjmku5zcshLRa',
+    'Kerala Hindu Marriage Muhurtham (12:00 PM – 12:30 PM) at V. M. G. Hall, Mekkad, Angamaly. Google Maps: https://share.google/M6Antjmku5zcshLRa | Apple Maps: https://maps.apple/p/K2wGfcbu5.bFzK',
   accentTheme: 'day',
 };
 
@@ -69,24 +74,53 @@ export const RECEPTION_EVENT: EventInfo = {
   venueName: 'A.G.M.K Hall',
   venueAddress: 'Chengamanad, Ernakulam, Kerala 683578',
   mapsUrl: 'https://share.google/55ZxrrVyvLtsNuWUC',
+  appleMapsUrl: 'https://maps.apple/p/XbCQLb7WsMBEM.z',
   imageSrc: '/images/venue-reception.jpg',
   imageAlt: 'A.G.M.K Hall reception venue illustration — tap to open Google Maps',
   startIsoLocal: '20261228T173000',
   endIsoLocal: '20261228T203000',
   calendarTitle: 'Wedding Reception — Aravind T V & Sreelakshmi',
   calendarDetails:
-    'Evening Wedding Reception (5:30 PM – 8:30 PM) at A.G.M.K Hall, Chengamanad. Maps: https://share.google/55ZxrrVyvLtsNuWUC',
+    'Evening Wedding Reception (5:30 PM – 8:30 PM) at A.G.M.K Hall, Chengamanad. Google Maps: https://share.google/55ZxrrVyvLtsNuWUC | Apple Maps: https://maps.apple/p/XbCQLb7WsMBEM.z',
   accentTheme: 'evening',
 };
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: 'couple',
-    src: '/images/couple-hero.jpg',
-    alt: 'Aravind T V and Sreelakshmi smiling together in traditional attire',
-    title: 'Together Forever',
-    caption: 'Aravind & Sreelakshmi — two hearts, one timeless Kerala journey.',
+    id: 'couple-gaze',
+    src: '/images/couple-palms-gaze.jpg',
+    alt: 'Aravind T V and Sreelakshmi smiling warmly at each other amidst lush Kerala foliage',
+    title: 'Written in Every Glance',
+    caption: 'Quiet smiles and warm afternoon light before the big day.',
     tag: 'The Couple',
+    objectPosition: 'center 25%',
+  },
+  {
+    id: 'couple-hands',
+    src: '/images/couple-palms-hands.jpg',
+    alt: 'Aravind T V standing behind Sreelakshmi holding hands amidst Kerala palms',
+    title: 'Hand in Hand',
+    caption: 'Walking into forever together with the blessings of our families.',
+    tag: 'Together',
+    objectPosition: 'center 18%',
+  },
+  {
+    id: 'couple-kids',
+    src: '/images/couple-kids.jpg',
+    alt: 'Childhood portrait poster reading These kids are GETTING MARRIED!',
+    title: 'From Little Dreams',
+    caption: 'These kids are getting married on 28 December 2026!',
+    tag: 'Then & Now',
+    objectPosition: 'center top',
+    objectFit: 'contain',
+  },
+  {
+    id: 'couple-traditional',
+    src: '/images/couple-hero.jpg',
+    alt: 'Aravind T V and Sreelakshmi smiling together in traditional Kerala attire',
+    title: 'Together Forever',
+    caption: 'Two hearts, one timeless Kerala journey.',
+    tag: 'Moments',
     objectPosition: 'center 25%',
   },
   {
@@ -94,7 +128,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/aravind-suit.jpg',
     alt: 'Aravind T V dressed in a plum Bandhgala formal suit',
     title: 'Dressed for the Occasion',
-    caption: 'Ready to trade casual days for wedding vows & celebrations.',
+    caption: 'Suiting up for wedding vows and evening celebrations.',
     tag: 'The Groom',
     objectPosition: 'center 18%',
   },
@@ -103,18 +137,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/aravind-candid.jpg',
     alt: 'Candid photo of Aravind T V checking his phone at a cafe',
     title: 'Coordinating Every Detail',
-    caption: 'Probably double-checking the playlist and guest list!',
+    caption: 'Double-checking the guest list and wedding music.',
     tag: 'Candid',
     objectPosition: 'center 25%',
-  },
-  {
-    id: 'groom-akatsuki',
-    src: '/images/aravind-akatsuki.jpg',
-    alt: 'Playful portrait of Aravind in an Akatsuki cloak on a throne',
-    title: 'Before the Knot Is Tied',
-    caption: 'Every shinobi eventually finds his peace — next chapter begins 28 Dec.',
-    tag: 'Fun Side',
-    objectPosition: 'center 20%',
   },
 ];
 

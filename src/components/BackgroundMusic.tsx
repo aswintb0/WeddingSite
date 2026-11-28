@@ -1,0 +1,99 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Music, Volume2, VolumeX } from 'lucide-react';
+import { COUPLE } from '../data/wedding';
+
+export function BackgroundMusic() {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const userMutedRef = useRef(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const tryPlay = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio || userMutedRef.current) return false;
+    try {
+      audio.volume = 0.55;
+      await audio.play();
+      setIsPlaying(true);
+      return true;
+    } catch {
+      setIsPlaying(false);
+      return false;
+    }
+  }, []);
+
+  useEffect(() => {
+    void tryPlay();
+
+    const unlockOnGesture = () => {
+      if (userMutedRef.current) return;
+      void tryPlay().then((started) => {
+        if (started) {
+          window.removeEventListener('pointerdown', unlockOnGesture);
+          window.removeEventListener('touchstart', unlockOnGesture);
+          window.removeEventListener('keydown', unlockOnGesture);
+        }
+      });
+    };
+
+    window.addEventListener('pointerdown', unlockOnGesture, { passive: true });
+    window.addEventListener('touchstart', unlockOnGesture, { passive: true });
+    window.addEventListener('keydown', unlockOnGesture);
+
+    return () => {
+      window.removeEventListener('pointerdown', unlockOnGesture);
+      window.removeEventListener('touchstart', unlockOnGesture);
+      window.removeEventListener('keydown', unlockOnGesture);
+    };
+  }, [tryPlay]);
+
+  const toggleMusic = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlaying) {
+      userMutedRef.current = true;
+      audio.pause();
+      setIsPlaying(false);
+    } else {
+      userMutedRef.current = false;
+      await tryPlay();
+    }
+  };
+
+  return (
+    <>
+      <audio
+        ref={audioRef}
+        src={COUPLE.audioSrc}
+        loop
+        preload="auto"
+        playsInline
+      />
+
+      <button
+        type="button"
+        onClick={toggleMusic}
+        aria-label={isPlaying ? 'Mute wedding music' : 'Play wedding music'}
+        className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 inline-flex items-center gap-2 rounded-full border border-[#B68A3E]/45 bg-[#FFFDF9]/92 px-3.5 py-2.5 text-xs font-semibold text-[#5C1620] shadow-[0_10px_28px_-6px_rgba(38,28,26,0.28)] backdrop-blur-md transition-all hover:bg-[#5C1620] hover:text-[#FAF6EE] cursor-pointer"
+      >
+        {isPlaying ? (
+          <>
+            <span className="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+              <span className="w-0.5 h-full rounded-full bg-current animate-eq-1" />
+              <span className="w-0.5 h-full rounded-full bg-current animate-eq-2" />
+              <span className="w-0.5 h-full rounded-full bg-current animate-eq-3" />
+            </span>
+            <Volume2 className="w-3.5 h-3.5" />
+            <span>Music On</span>
+          </>
+        ) : (
+          <>
+            <Music className="w-3.5 h-3.5" />
+            <span>Play Music</span>
+            <VolumeX className="w-3.5 h-3.5 opacity-60" />
+          </>
+        )}
+      </button>
+    </>
+  );
+}

@@ -1,4 +1,4 @@
-import { CalendarPlus, Clock, ExternalLink, MapPin, Navigation } from 'lucide-react';
+import { CalendarPlus, Clock, Compass, ExternalLink, MapPin, Navigation } from 'lucide-react';
 import {
   type EventInfo,
   buildGoogleCalendarUrl,
@@ -114,17 +114,29 @@ export function VenueCard({ event }: VenueCardProps) {
           </a>
         </div>
 
-        {/* Primary Action Row */}
+        {/* Directions & Calendar Actions */}
         <div className="mt-auto pt-5 flex flex-col gap-2.5">
-          <a
-            href={event.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#5C1620] px-4 py-3 text-sm font-semibold text-[#FAF6EE] shadow-sm transition-all hover:bg-[#491018] active:scale-[0.99]"
-          >
-            <MapPin className="w-4 h-4 shrink-0" />
-            <span>Get Directions on Google Maps</span>
-          </a>
+          <div className="grid grid-cols-2 gap-2.5">
+            <a
+              href={event.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#5C1620] px-3 py-3 text-xs sm:text-sm font-semibold text-[#FAF6EE] shadow-sm transition-all hover:bg-[#491018] active:scale-[0.99]"
+            >
+              <MapPin className="w-4 h-4 shrink-0" />
+              <span>Google Maps</span>
+            </a>
+
+            <a
+              href={event.appleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#261C1A] px-3 py-3 text-xs sm:text-sm font-semibold text-[#FAF6EE] shadow-sm transition-all hover:bg-[#3A2B28] active:scale-[0.99]"
+            >
+              <Compass className="w-4 h-4 shrink-0 text-[#D9B56F]" />
+              <span>Apple Maps</span>
+            </a>
+          </div>
 
           <div className="grid grid-cols-2 gap-2.5">
             <a
