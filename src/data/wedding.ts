@@ -51,7 +51,7 @@ export const TEMPLE_EVENT: EventInfo = {
   timeLabel: '9:00 AM – 10:00 AM',
   venueName: 'Kurumbakkavu Temple',
   venueAddress: 'Poickattussery, Mekkad–Chengamanad Rd, Nedumbassery, Kerala 683585',
-  mapsUrl: 'https://maps.app.goo.gl/14Vg4siDDqenk7ax8',
+  mapsUrl: 'https://maps.app.goo.gl/2g6GgMJ2M3m8EhxcA',
   appleMapsUrl: 'https://maps.apple/p/u2b~GHfFLbjTj_',
   imageSrc: '/images/venue-temple.jpg',
   imageAlt: 'Kurumbakkavu Temple wedding venue illustration — tap to open Google Maps',
@@ -59,7 +59,7 @@ export const TEMPLE_EVENT: EventInfo = {
   endIsoLocal: '20261228T100000',
   calendarTitle: 'Wedding Ceremony — Aravind T V & Sreelakshmi T S',
   calendarDetails:
-    'Kerala Hindu Marriage Muhurtham (9:00 AM – 10:00 AM) at Kurumbakkavu Temple, Nedumbassery, followed by celebrations at V. M. G. Hall (10:30 AM – 2:30 PM). Google Maps: https://maps.app.goo.gl/14Vg4siDDqenk7ax8 | Apple Maps: https://maps.apple/p/u2b~GHfFLbjTj_',
+    'Kerala Hindu Marriage Muhurtham (9:00 AM – 10:00 AM) at Kurumbakkavu Temple, Nedumbassery, followed by celebrations at V. M. G. Hall (10:30 AM – 2:30 PM). Google Maps: https://maps.app.goo.gl/2g6GgMJ2M3m8EhxcA | Apple Maps: https://maps.apple/p/u2b~GHfFLbjTj_',
   accentTheme: 'day',
 };
 
