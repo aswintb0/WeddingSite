@@ -51,7 +51,7 @@ export const MARRIAGE_EVENT: EventInfo = {
   timeLabel: '12:00 PM – 12:30 PM',
   venueName: 'V. M. G. Hall',
   venueAddress: 'Mekkad, Angamaly · Nedumbassery, Ernakulam, Kerala 683585',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=10.1599523,76.3598598',
+  mapsUrl: 'https://maps.app.goo.gl/hizZrzdsc2d1tNJT7',
   appleMapsUrl: 'https://maps.apple/p/K2wGfcbu5.bFzK',
   imageSrc: '/images/venue-marriage.jpg',
   imageAlt: 'V. M. G. Hall wedding venue illustration — tap to open Google Maps',
@@ -59,7 +59,7 @@ export const MARRIAGE_EVENT: EventInfo = {
   endIsoLocal: '20261228T123000',
   calendarTitle: 'Wedding of Aravind T V & Sreelakshmi T S',
   calendarDetails:
-    'Kerala Hindu Marriage Muhurtham (12:00 PM – 12:30 PM) at V. M. G. Hall, Mekkad, Angamaly. Google Maps: https://www.google.com/maps/search/?api=1&query=10.1599523,76.3598598 | Apple Maps: https://maps.apple/p/K2wGfcbu5.bFzK',
+    'Kerala Hindu Marriage Muhurtham (12:00 PM – 12:30 PM) at V. M. G. Hall, Mekkad, Angamaly. Google Maps: https://maps.app.goo.gl/hizZrzdsc2d1tNJT7 | Apple Maps: https://maps.apple/p/K2wGfcbu5.bFzK',
   accentTheme: 'day',
 };
 
@@ -73,7 +73,7 @@ export const RECEPTION_EVENT: EventInfo = {
   timeLabel: '5:30 PM – 8:30 PM',
   venueName: 'A.G.M.K Hall',
   venueAddress: 'Chengamanad, Ernakulam, Kerala 683578',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=10.162312,76.352797',
+  mapsUrl: 'https://maps.app.goo.gl/Bsfum7ZBSFciWSze9',
   appleMapsUrl: 'https://maps.apple/p/XbCQLb7WsMBEM.z',
   imageSrc: '/images/venue-reception.jpg',
   imageAlt: 'A.G.M.K Hall reception venue illustration — tap to open Google Maps',
@@ -81,7 +81,7 @@ export const RECEPTION_EVENT: EventInfo = {
   endIsoLocal: '20261228T203000',
   calendarTitle: 'Wedding Reception — Aravind T V & Sreelakshmi T S',
   calendarDetails:
-    'Evening Wedding Reception (5:30 PM – 8:30 PM) at A.G.M.K Hall, Chengamanad. Google Maps: https://www.google.com/maps/search/?api=1&query=10.162312,76.352797 | Apple Maps: https://maps.apple/p/XbCQLb7WsMBEM.z',
+    'Evening Wedding Reception (5:30 PM – 8:30 PM) at A.G.M.K Hall, Chengamanad. Google Maps: https://maps.app.goo.gl/Bsfum7ZBSFciWSze9 | Apple Maps: https://maps.apple/p/XbCQLb7WsMBEM.z',
   accentTheme: 'evening',
 };
 
