@@ -106,12 +106,12 @@ export function App() {
                   <NilavilakkuMotif className="w-7 h-10 shrink-0" />
                 </div>
 
-                <h1 className="font-serif-display text-4xl sm:text-6xl lg:text-[64px] font-semibold text-[#261C1A] leading-[1.04] tracking-tight">
-                  {COUPLE.groom}
-                  <span className="block sm:inline font-normal italic text-[#B68A3E] mx-2 sm:mx-3 text-3xl sm:text-5xl">
+                <h1 className="font-serif-display text-4xl sm:text-5xl xl:text-[58px] font-semibold text-[#261C1A] leading-[1.08] tracking-tight">
+                  <span className="inline-block whitespace-nowrap">{COUPLE.groom}</span>
+                  <span className="block font-normal italic text-[#B68A3E] my-0.5 text-2xl sm:text-4xl">
                     &amp;
                   </span>
-                  <span className="block sm:inline">{COUPLE.bride}</span>
+                  <span className="inline-block whitespace-nowrap">{COUPLE.bride}</span>
                 </h1>
 
                 <p className="mt-4 text-sm sm:text-base text-[#5E4941] max-w-lg mx-auto lg:mx-0 leading-relaxed">

@@ -125,88 +125,28 @@
   animation: wingBeat var(--flap, 0.34s) ease-in-out infinite;
 }
 
-@keyframes butterflyRoamA {
+/* Small love heart bloom when the 2 butterflies meet */
+@keyframes heartBloom {
   0% {
-    transform: translate3d(-12vw, 72vh, 0) rotate(18deg) scale(0.9);
+    transform: translate(-50%, -50%) scale(0.3);
     opacity: 0;
   }
-  10% {
-    opacity: 0.92;
-  }
-  30% {
-    transform: translate3d(24vw, 48vh, 0) rotate(-12deg) scale(1);
-  }
-  55% {
-    transform: translate3d(56vw, 56vh, 0) rotate(14deg) scale(0.95);
-  }
-  80% {
-    transform: translate3d(84vw, 24vh, 0) rotate(-16deg) scale(1.02);
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate3d(112vw, 12vh, 0) rotate(10deg) scale(0.9);
-    opacity: 0;
-  }
-}
-
-@keyframes butterflyRoamB {
-  0% {
-    transform: translate3d(110vw, 30vh, 0) rotate(-22deg) scale(0.88);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.9;
-  }
-  35% {
-    transform: translate3d(74vw, 42vh, 0) rotate(10deg) scale(1);
+  25% {
+    transform: translate(-50%, -65%) scale(1.18);
+    opacity: 1;
   }
   65% {
-    transform: translate3d(38vw, 22vh, 0) rotate(-18deg) scale(0.96);
-  }
-  88% {
-    transform: translate3d(10vw, 48vh, 0) rotate(14deg) scale(0.92);
-    opacity: 0.88;
+    transform: translate(-50%, -100%) scale(1);
+    opacity: 0.92;
   }
   100% {
-    transform: translate3d(-14vw, 36vh, 0) rotate(-10deg) scale(0.85);
+    transform: translate(-50%, -145%) scale(0.85);
     opacity: 0;
   }
 }
 
-@keyframes butterflyRoamC {
-  0% {
-    transform: translate3d(18vw, 105vh, 0) rotate(-8deg) scale(0.85);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.88;
-  }
-  40% {
-    transform: translate3d(42vw, 64vh, 0) rotate(18deg) scale(0.98);
-  }
-  70% {
-    transform: translate3d(68vw, 34vh, 0) rotate(-14deg) scale(1);
-  }
-  90% {
-    transform: translate3d(86vw, 14vh, 0) rotate(8deg) scale(0.9);
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(96vw, -10vh, 0) rotate(-6deg) scale(0.85);
-    opacity: 0;
-  }
-}
-
-.animate-butterfly-a {
-  animation: butterflyRoamA var(--flight-dur, 20s) ease-in-out var(--flight-delay, 0s) infinite;
-}
-
-.animate-butterfly-b {
-  animation: butterflyRoamB var(--flight-dur, 24s) ease-in-out var(--flight-delay, 5s) infinite;
-}
-
-.animate-butterfly-c {
-  animation: butterflyRoamC var(--flight-dur, 22s) ease-in-out var(--flight-delay, 10s) infinite;
+.animate-heart-bloom {
+  animation: heartBloom 2.2s ease-out forwards;
 }
 
 /* Equalizer bars for playing background song */
@@ -245,9 +185,7 @@
   .animate-flame,
   .animate-flower,
   .animate-wing,
-  .animate-butterfly-a,
-  .animate-butterfly-b,
-  .animate-butterfly-c,
+  .animate-heart-bloom,
   .animate-eq-1,
   .animate-eq-2,
   .animate-eq-3 {
