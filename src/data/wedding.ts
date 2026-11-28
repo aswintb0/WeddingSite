@@ -1,5 +1,5 @@
 export interface EventInfo {
-  id: 'marriage' | 'reception';
+  id: 'temple' | 'marriage' | 'reception';
   badge: string;
   malayalamLabel: string;
   title: string;
@@ -35,31 +35,53 @@ export const COUPLE = {
   bride: 'Sreelakshmi T S',
   dateFull: 'Monday, 28 December 2026',
   dateShort: '28 · 12 · 2026',
-  muhurthamIso: '2026-12-28T12:00:00+05:30',
+  muhurthamIso: '2026-12-28T09:00:00+05:30',
   domain: 'aravindwedssreelakshmi.in',
   heroPortrait: '/images/couple-palms-gaze.jpg',
   audioSrc: '/audio/wedding-song.mp3',
 };
 
-export const MARRIAGE_EVENT: EventInfo = {
-  id: 'marriage',
+export const TEMPLE_EVENT: EventInfo = {
+  id: 'temple',
   badge: 'Shubha Muhurtham',
   malayalamLabel: 'വിവാഹ മുഹൂർത്തം',
   title: 'The Wedding Ceremony',
   subtitle: 'Sacred Kerala Hindu Muhurtham & Thalikettu',
   dateLabel: 'Monday, 28 Dec 2026',
-  timeLabel: '12:00 PM – 12:30 PM',
+  timeLabel: '9:00 AM – 10:00 AM',
+  venueName: 'Kurumbakkavu Temple',
+  venueAddress: 'Poickattussery, Mekkad–Chengamanad Rd, Nedumbassery, Kerala 683585',
+  mapsUrl: 'https://maps.app.goo.gl/14Vg4siDDqenk7ax8',
+  appleMapsUrl: 'https://maps.apple/p/u2b~GHfFLbjTj_',
+  imageSrc: '/images/venue-temple.jpg',
+  imageAlt: 'Kurumbakkavu Temple wedding venue illustration — tap to open Google Maps',
+  startIsoLocal: '20261228T090000',
+  endIsoLocal: '20261228T100000',
+  calendarTitle: 'Wedding Ceremony — Aravind T V & Sreelakshmi T S',
+  calendarDetails:
+    'Kerala Hindu Marriage Muhurtham (9:00 AM – 10:00 AM) at Kurumbakkavu Temple, Nedumbassery, followed by celebrations at V. M. G. Hall (10:30 AM – 2:30 PM). Google Maps: https://maps.app.goo.gl/14Vg4siDDqenk7ax8 | Apple Maps: https://maps.apple/p/u2b~GHfFLbjTj_',
+  accentTheme: 'day',
+};
+
+export const MARRIAGE_EVENT: EventInfo = {
+  id: 'marriage',
+  badge: 'Wedding Auditorium',
+  malayalamLabel: 'വിവാഹ വേദി',
+  title: 'Wedding Celebrations',
+  subtitle: 'Post-ceremony gathering & warm blessings',
+  dateLabel: 'Monday, 28 Dec 2026',
+  timeLabel: '10:30 AM – 2:30 PM',
   venueName: 'V. M. G. Hall',
   venueAddress: 'Mekkad, Angamaly · Nedumbassery, Ernakulam, Kerala 683585',
   mapsUrl: 'https://maps.app.goo.gl/hizZrzdsc2d1tNJT7',
   appleMapsUrl: 'https://maps.apple/p/K2wGfcbu5.bFzK',
   imageSrc: '/images/venue-marriage.jpg',
-  imageAlt: 'V. M. G. Hall wedding venue illustration — tap to open Google Maps',
-  startIsoLocal: '20261228T120000',
-  endIsoLocal: '20261228T123000',
-  calendarTitle: 'Wedding of Aravind T V & Sreelakshmi T S',
+  imageAlt: 'V. M. G. Hall wedding auditorium illustration — tap to open Google Maps',
+  startIsoLocal: '20261228T103000',
+  endIsoLocal: '20261228T143000',
+  calendarTitle: 'Wedding Celebrations at V. M. G. Hall — Aravind T V & Sreelakshmi T S',
   calendarDetails:
-    'Kerala Hindu Marriage Muhurtham (12:00 PM – 12:30 PM) at V. M. G. Hall, Mekkad, Angamaly. Google Maps: https://maps.app.goo.gl/hizZrzdsc2d1tNJT7 | Apple Maps: https://maps.apple/p/K2wGfcbu5.bFzK',
+    'Wedding gathering & celebrations (10:30 AM – 2:30 PM) at V. M. G. Hall, Mekkad, Angamaly. Google Maps: https://maps.app.goo.gl/hizZrzdsc2d1tNJT7 | Apple Maps: https://maps.apple/p/K2wGfcbu5.bFzK',
   accentTheme: 'day',
 };
 

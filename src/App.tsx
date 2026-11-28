@@ -4,6 +4,7 @@ import {
   COUPLE,
   MARRIAGE_EVENT,
   RECEPTION_EVENT,
+  TEMPLE_EVENT,
   isReceptionRoute,
 } from './data/wedding';
 import { BackgroundMusic } from './components/BackgroundMusic';
@@ -187,59 +188,83 @@ export function App() {
         </section>
 
         {/* EVENTS & CLICKABLE VENUE MAPS SECTION */}
-        <section id="events" className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <section
+          id="events"
+          className={`${showReception ? 'max-w-6xl' : 'max-w-5xl'} mx-auto px-4 sm:px-6 py-8 sm:py-12`}
+        >
           <div className="text-center max-w-2xl mx-auto">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B68A3E]/35 bg-[#FFFDF9] px-3.5 py-1 text-[11px] uppercase tracking-[0.2em] text-[#8C6223] font-semibold">
               <MapPin className="w-3 h-3" />
-              {showReception ? 'Wedding & Reception Venues' : 'Wedding Venue & Timing'}
+              {showReception ? 'Wedding & Reception Venues' : 'Wedding Venues & Timings'}
             </span>
             <h2 className="mt-3 font-serif-display text-3xl sm:text-5xl font-semibold text-[#261C1A]">
-              {showReception ? 'Celebrations of the Day' : 'Join Us for the Muhurtham'}
+              {showReception ? 'Celebrations of the Day' : 'Schedule & Venues'}
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#6E574E]">
               Tap any venue photo or use Google Maps &amp; Apple Maps below for directions.
             </p>
           </div>
 
-          {/* Celebration Day Timeline Strip (shown when Reception is included) */}
-          {showReception && (
-            <div className="mt-8 max-w-2xl mx-auto rounded-2xl border border-[#B68A3E]/30 bg-[#FFFDF9]/90 px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-sm">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#5C1620] text-xs font-bold text-[#FAF6EE]">
-                  01
-                </span>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#5C1620]">
-                    12:00 – 12:30 PM
-                  </p>
-                  <p className="text-xs text-[#6E574E]">Marriage · V. M. G. Hall</p>
-                </div>
-              </div>
-
-              <span className="hidden sm:block h-px flex-1 bg-[#B68A3E]/35 mx-2" />
-
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#261C1A] text-xs font-bold text-[#F6DFB0]">
-                  02
-                </span>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#261C1A]">
-                    5:30 – 8:30 PM
-                  </p>
-                  <p className="text-xs text-[#6E574E]">Reception · A.G.M.K Hall</p>
-                </div>
+          {/* Celebration Day Timeline Strip */}
+          <div
+            className={`mt-8 ${
+              showReception ? 'max-w-4xl' : 'max-w-2xl'
+            } mx-auto rounded-2xl border border-[#B68A3E]/30 bg-[#FFFDF9]/90 px-4 py-3.5 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-3.5 text-center md:text-left shadow-sm`}
+          >
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#5C1620] text-xs font-bold text-[#FAF6EE]">
+                01
+              </span>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#5C1620]">
+                  9:00 – 10:00 AM
+                </p>
+                <p className="text-xs text-[#6E574E]">Muhurtham · Kurumbakkavu Temple</p>
               </div>
             </div>
-          )}
+
+            <span className="hidden md:block h-px flex-1 bg-[#B68A3E]/35 mx-1" />
+
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#8C6223] text-xs font-bold text-[#FAF6EE]">
+                02
+              </span>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#5C1620]">
+                  10:30 AM – 2:30 PM
+                </p>
+                <p className="text-xs text-[#6E574E]">Celebrations · V. M. G. Hall</p>
+              </div>
+            </div>
+
+            {showReception && (
+              <>
+                <span className="hidden md:block h-px flex-1 bg-[#B68A3E]/35 mx-1" />
+
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#261C1A] text-xs font-bold text-[#F6DFB0]">
+                    03
+                  </span>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#261C1A]">
+                      5:30 – 8:30 PM
+                    </p>
+                    <p className="text-xs text-[#6E574E]">Reception · A.G.M.K Hall</p>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
 
           {/* Venue Cards */}
           <div
-            className={`mt-8 grid gap-6 sm:gap-8 ${
+            className={`mt-8 grid gap-6 sm:gap-7 ${
               showReception
-                ? 'grid-cols-1 lg:grid-cols-2'
-                : 'grid-cols-1 max-w-2xl mx-auto'
+                ? 'grid-cols-1 lg:grid-cols-3'
+                : 'grid-cols-1 lg:grid-cols-2'
             }`}
           >
+            <VenueCard event={TEMPLE_EVENT} />
             <VenueCard event={MARRIAGE_EVENT} />
             {showReception && <VenueCard event={RECEPTION_EVENT} />}
           </div>
