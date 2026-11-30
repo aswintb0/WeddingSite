@@ -45,14 +45,14 @@ export function Gallery() {
           </p>
         </div>
 
-        {/* Mobile Horizontal Snap Carousel + Desktop 3-Column Editorial Grid */}
-        <div className="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
+        {/* Mobile Horizontal Snap Carousel + Desktop Centered Responsive Grid */}
+        <div className="flex md:flex-wrap md:justify-center gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
           {GALLERY_PHOTOS.map((photo, index) => (
             <button
               key={photo.id}
               type="button"
               onClick={() => setActiveIndex(index)}
-              className="group relative shrink-0 w-[76vw] sm:w-[48vw] md:w-auto snap-center text-left rounded-3xl overflow-hidden card-editorial transition-transform duration-300 hover:-translate-y-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B68A3E]"
+              className="group relative shrink-0 w-[76vw] sm:w-[48vw] md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.875rem)] snap-center text-left rounded-3xl overflow-hidden card-editorial transition-transform duration-300 hover:-translate-y-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B68A3E]"
             >
               <div
                 className={`aspect-[3/4] w-full overflow-hidden ${
