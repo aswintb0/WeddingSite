@@ -25,13 +25,22 @@ export function BackgroundMusic() {
   useEffect(() => {
     void tryPlay();
 
+    const gestureEvents: Array<keyof WindowEventMap> = [
+      'pointerdown',
+      'pointerup',
+      'touchstart',
+      'touchend',
+      'click',
+      'keydown',
+    ];
+
     const unlockOnGesture = () => {
       if (userMutedRef.current || document.hidden) return;
       void tryPlay().then((started) => {
         if (started) {
-          window.removeEventListener('pointerdown', unlockOnGesture);
-          window.removeEventListener('touchstart', unlockOnGesture);
-          window.removeEventListener('keydown', unlockOnGesture);
+          for (const ev of gestureEvents) {
+            window.removeEventListener(ev, unlockOnGesture);
+          }
         }
       });
     };
@@ -65,9 +74,9 @@ export function BackgroundMusic() {
       }
     };
 
-    window.addEventListener('pointerdown', unlockOnGesture, { passive: true });
-    window.addEventListener('touchstart', unlockOnGesture, { passive: true });
-    window.addEventListener('keydown', unlockOnGesture);
+    for (const ev of gestureEvents) {
+      window.addEventListener(ev, unlockOnGesture, { passive: true });
+    }
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
     document.addEventListener('freeze', pauseForBackground);
@@ -76,9 +85,9 @@ export function BackgroundMusic() {
     window.addEventListener('focus', resumeIfReturned);
 
     return () => {
-      window.removeEventListener('pointerdown', unlockOnGesture);
-      window.removeEventListener('touchstart', unlockOnGesture);
-      window.removeEventListener('keydown', unlockOnGesture);
+      for (const ev of gestureEvents) {
+        window.removeEventListener(ev, unlockOnGesture);
+      }
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       document.removeEventListener('freeze', pauseForBackground);
       window.removeEventListener('pagehide', pauseForBackground);
@@ -108,9 +117,15 @@ export function BackgroundMusic() {
       <audio
         ref={audioRef}
         src={COUPLE.audioSrc}
+        autoPlay
         loop
         preload="auto"
         playsInline
+        onCanPlay={() => {
+          if (!isPlaying && !userMutedRef.current) {
+            void tryPlay();
+          }
+        }}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
