@@ -158,20 +158,12 @@ export function App() {
                     className="absolute -inset-2.5 rounded-t-[160px] rounded-b-[28px] border border-[#B68A3E]/45 pointer-events-none"
                     aria-hidden="true"
                   />
-                  <div className="relative overflow-hidden rounded-t-[150px] rounded-b-[22px] border-2 border-[#D9B56F]/60 shadow-xl bg-[#EADEC8] aspect-[4/5]">
+                  <div className="relative overflow-hidden rounded-t-[150px] rounded-b-[22px] border-2 border-[#D9B56F]/60 shadow-xl bg-[#EADEC8] aspect-[3/4]">
                     <img
                       src={COUPLE.heroPortrait}
-                      alt="Aravind T V and Sreelakshmi"
-                      className="h-full w-full object-cover object-[center_20%]"
+                      alt="Aravind T V and Sreelakshmi T S"
+                      className="h-full w-full object-cover object-center"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#241614]/85 via-[#241614]/25 to-transparent p-4 pt-12 text-center">
-                      <p className="font-malayalam text-xs text-[#F5DFB0]">
-                        അരവിന്ദ് &amp; ശ്രീലക്ഷ്മി
-                      </p>
-                      <p className="font-serif-display text-lg text-white tracking-wide">
-                        Save the Date · 28 Dec 2026
-                      </p>
-                    </div>
                   </div>
                 </div>
               </div>

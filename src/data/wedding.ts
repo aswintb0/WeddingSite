@@ -37,7 +37,7 @@ export const COUPLE = {
   dateShort: '28 · 12 · 2026',
   muhurthamIso: '2026-12-28T09:00:00+05:30',
   domain: 'aravindwedssreelakshmi.in',
-  heroPortrait: '/images/couple-palms-gaze.jpg',
+  heroPortrait: '/images/couple-save-date-lift.jpg',
   audioSrc: '/audio/wedding-song.mp3',
 };
 
@@ -143,15 +143,6 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     caption: 'Counting down the days to 28 December 2026.',
     tag: 'Save the Date',
     objectPosition: 'center 18%',
-  },
-  {
-    id: 'couple-gaze',
-    src: '/images/couple-palms-gaze.jpg',
-    alt: 'Aravind T V and Sreelakshmi T S smiling warmly at each other amidst lush Kerala foliage',
-    title: 'Written in Every Glance',
-    caption: 'Quiet smiles and warm afternoon light before the big day.',
-    tag: 'The Couple',
-    objectPosition: 'center 25%',
   },
   {
     id: 'couple-hands',
