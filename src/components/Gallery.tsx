@@ -52,7 +52,7 @@ export function Gallery() {
               key={photo.id}
               type="button"
               onClick={() => setActiveIndex(index)}
-              className="group relative shrink-0 w-[76vw] sm:w-[48vw] md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.875rem)] snap-center text-left rounded-3xl overflow-hidden card-editorial transition-transform duration-300 hover:-translate-y-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B68A3E]"
+              className="group relative shrink-0 w-[76vw] sm:w-[48vw] md:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.95rem)] snap-center text-left rounded-3xl overflow-hidden card-editorial transition-transform duration-300 hover:-translate-y-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B68A3E]"
             >
               <div
                 className={`aspect-[3/4] w-full overflow-hidden ${

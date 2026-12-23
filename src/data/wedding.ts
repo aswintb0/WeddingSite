@@ -109,6 +109,42 @@ export const RECEPTION_EVENT: EventInfo = {
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
+    id: 'couple-paddy',
+    src: '/images/couple-save-date-paddy.jpg',
+    alt: 'Aravind T V and Sreelakshmi T S holding hands in a green Kerala paddy field',
+    title: 'Walk With Me',
+    caption: 'Hand in hand amidst Kerala’s emerald paddy fields.',
+    tag: 'Save the Date',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'couple-wall',
+    src: '/images/couple-save-date-wall.jpg',
+    alt: 'Aravind T V and Sreelakshmi T S seated on a stone wall smiling at each other',
+    title: 'Shared Smiles',
+    caption: 'Simple moments, warm laughter, and a lifetime ahead.',
+    tag: 'Save the Date',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'couple-embrace',
+    src: '/images/couple-save-date-embrace.jpg',
+    alt: 'Sreelakshmi T S leaning affectionately over Aravind T V in traditional Kerala attire',
+    title: 'Always Yours',
+    caption: 'Wrapped in warmth, love, and festive grace.',
+    tag: 'Save the Date',
+    objectPosition: 'center 16%',
+  },
+  {
+    id: 'couple-lift',
+    src: '/images/couple-save-date-lift.jpg',
+    alt: 'Aravind T V and Sreelakshmi T S smiling closely outdoors against the sky',
+    title: 'Pure Joy',
+    caption: 'Counting down the days to 28 December 2026.',
+    tag: 'Save the Date',
+    objectPosition: 'center 18%',
+  },
+  {
     id: 'couple-gaze',
     src: '/images/couple-palms-gaze.jpg',
     alt: 'Aravind T V and Sreelakshmi T S smiling warmly at each other amidst lush Kerala foliage',
@@ -134,15 +170,6 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     caption: 'Old-school 90s charm, playful smiles, and a lifelong promise.',
     tag: '90s Vibe',
     objectPosition: 'center 15%',
-  },
-  {
-    id: 'couple-vintage-outdoor',
-    src: '/images/couple-vintage-outdoor.jpg',
-    alt: 'Warm retro film portrait of Aravind T V and Sreelakshmi T S smiling together outdoors',
-    title: 'Golden Nostalgia',
-    caption: 'Warm sunlight, gentle smiles, and memories made to last.',
-    tag: 'Moments',
-    objectPosition: 'center 22%',
   },
   {
     id: 'couple-kids',
