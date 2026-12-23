@@ -6,54 +6,45 @@ export function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userMutedRef = useRef(false);
   const wasPlayingBeforeHideRef = useRef(false);
-  const hasPlayedOnceRef = useRef(false);
-  const [audioLoaded, setAudioLoaded] = useState(false);
+  const audioLoadedRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasPlayedOnce, setHasPlayedOnce] = useState(false);
 
   const ensureAudioSource = useCallback((audio: HTMLAudioElement) => {
-    if (!audio.getAttribute('src')) {
+    if (!audioLoadedRef.current && !audio.getAttribute('src')) {
+      audioLoadedRef.current = true;
       audio.setAttribute('src', COUPLE.audioSrc);
       audio.load();
-      setAudioLoaded(true);
     }
   }, []);
 
-  const tryPlay = useCallback(
-    async (fromGesture = false) => {
-      const audio = audioRef.current;
-      if (!audio || userMutedRef.current || document.hidden) return false;
+  const tryPlay = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio || userMutedRef.current || document.hidden) return false;
 
-      if (fromGesture || audioLoaded) {
-        ensureAudioSource(audio);
-      }
-      if (!audio.getAttribute('src')) return false;
-
-      try {
-        audio.volume = 0.55;
-        await audio.play();
-        hasPlayedOnceRef.current = true;
-        setHasPlayedOnce(true);
-        setIsPlaying(true);
-        return true;
-      } catch {
-        setIsPlaying(false);
-        return false;
-      }
-    },
-    [audioLoaded, ensureAudioSource]
-  );
+    ensureAudioSource(audio);
+    try {
+      audio.volume = 0.55;
+      await audio.play();
+      setHasPlayedOnce(true);
+      setIsPlaying(true);
+      return true;
+    } catch {
+      setIsPlaying(false);
+      return false;
+    }
+  }, [ensureAudioSource]);
 
   useEffect(() => {
-    // Defer loading the 2.9 MB MP3 by 3s so hero, fonts, and images load first
+    // Defer loading the MP3 by 2.5s so hero, fonts, and images load first
     const deferTimer = window.setTimeout(() => {
       const audio = audioRef.current;
       if (!audio) return;
       ensureAudioSource(audio);
       if (!userMutedRef.current && !document.hidden) {
-        void tryPlay(true);
+        void tryPlay();
       }
-    }, 3000);
+    }, 2500);
 
     const gestureEvents: Array<keyof WindowEventMap> = [
       'pointerdown',
@@ -75,7 +66,6 @@ export function BackgroundMusic() {
       audio
         .play()
         .then(() => {
-          hasPlayedOnceRef.current = true;
           setHasPlayedOnce(true);
           setIsPlaying(true);
           for (const ev of gestureEvents) {
@@ -83,7 +73,7 @@ export function BackgroundMusic() {
           }
         })
         .catch(() => {
-          // Keep listeners active until a trusted activation event succeeds
+          // Browser requires a direct tap/click activation; keep listening
         });
     };
 
@@ -104,7 +94,7 @@ export function BackgroundMusic() {
         !userMutedRef.current
       ) {
         wasPlayingBeforeHideRef.current = false;
-        void tryPlay(true);
+        void tryPlay();
       }
     };
 
@@ -152,8 +142,7 @@ export function BackgroundMusic() {
     } else {
       userMutedRef.current = false;
       wasPlayingBeforeHideRef.current = false;
-      ensureAudioSource(audio);
-      await tryPlay(true);
+      await tryPlay();
     }
   };
 
@@ -164,8 +153,12 @@ export function BackgroundMusic() {
         loop
         preload="none"
         playsInline
+        onCanPlay={() => {
+          if (!isPlaying && !userMutedRef.current && !document.hidden) {
+            void tryPlay();
+          }
+        }}
         onPlay={() => {
-          hasPlayedOnceRef.current = true;
           setHasPlayedOnce(true);
           setIsPlaying(true);
         }}
