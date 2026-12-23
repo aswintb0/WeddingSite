@@ -6,24 +6,54 @@ export function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userMutedRef = useRef(false);
   const wasPlayingBeforeHideRef = useRef(false);
+  const hasPlayedOnceRef = useRef(false);
+  const [audioLoaded, setAudioLoaded] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasPlayedOnce, setHasPlayedOnce] = useState(false);
 
-  const tryPlay = useCallback(async () => {
-    const audio = audioRef.current;
-    if (!audio || userMutedRef.current || document.hidden) return false;
-    try {
-      audio.volume = 0.55;
-      await audio.play();
-      setIsPlaying(true);
-      return true;
-    } catch {
-      setIsPlaying(false);
-      return false;
+  const ensureAudioSource = useCallback((audio: HTMLAudioElement) => {
+    if (!audio.getAttribute('src')) {
+      audio.setAttribute('src', COUPLE.audioSrc);
+      audio.load();
+      setAudioLoaded(true);
     }
   }, []);
 
+  const tryPlay = useCallback(
+    async (fromGesture = false) => {
+      const audio = audioRef.current;
+      if (!audio || userMutedRef.current || document.hidden) return false;
+
+      if (fromGesture || audioLoaded) {
+        ensureAudioSource(audio);
+      }
+      if (!audio.getAttribute('src')) return false;
+
+      try {
+        audio.volume = 0.55;
+        await audio.play();
+        hasPlayedOnceRef.current = true;
+        setHasPlayedOnce(true);
+        setIsPlaying(true);
+        return true;
+      } catch {
+        setIsPlaying(false);
+        return false;
+      }
+    },
+    [audioLoaded, ensureAudioSource]
+  );
+
   useEffect(() => {
-    void tryPlay();
+    // Defer loading the 2.9 MB MP3 by 3s so hero, fonts, and images load first
+    const deferTimer = window.setTimeout(() => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      ensureAudioSource(audio);
+      if (!userMutedRef.current && !document.hidden) {
+        void tryPlay(true);
+      }
+    }, 3000);
 
     const gestureEvents: Array<keyof WindowEventMap> = [
       'pointerdown',
@@ -36,13 +66,25 @@ export function BackgroundMusic() {
 
     const unlockOnGesture = () => {
       if (userMutedRef.current || document.hidden) return;
-      void tryPlay().then((started) => {
-        if (started) {
+      const audio = audioRef.current;
+      if (!audio) return;
+
+      // Load and start synchronously inside user activation (required for iOS/Android)
+      ensureAudioSource(audio);
+      audio.volume = 0.55;
+      audio
+        .play()
+        .then(() => {
+          hasPlayedOnceRef.current = true;
+          setHasPlayedOnce(true);
+          setIsPlaying(true);
           for (const ev of gestureEvents) {
             window.removeEventListener(ev, unlockOnGesture);
           }
-        }
-      });
+        })
+        .catch(() => {
+          // Keep listeners active until a trusted activation event succeeds
+        });
     };
 
     const pauseForBackground = () => {
@@ -62,7 +104,7 @@ export function BackgroundMusic() {
         !userMutedRef.current
       ) {
         wasPlayingBeforeHideRef.current = false;
-        void tryPlay();
+        void tryPlay(true);
       }
     };
 
@@ -85,6 +127,7 @@ export function BackgroundMusic() {
     window.addEventListener('focus', resumeIfReturned);
 
     return () => {
+      window.clearTimeout(deferTimer);
       for (const ev of gestureEvents) {
         window.removeEventListener(ev, unlockOnGesture);
       }
@@ -94,9 +137,10 @@ export function BackgroundMusic() {
       window.removeEventListener('blur', pauseForBackground);
       window.removeEventListener('focus', resumeIfReturned);
     };
-  }, [tryPlay]);
+  }, [ensureAudioSource, tryPlay]);
 
-  const toggleMusic = async () => {
+  const toggleMusic = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -108,7 +152,8 @@ export function BackgroundMusic() {
     } else {
       userMutedRef.current = false;
       wasPlayingBeforeHideRef.current = false;
-      await tryPlay();
+      ensureAudioSource(audio);
+      await tryPlay(true);
     }
   };
 
@@ -116,17 +161,14 @@ export function BackgroundMusic() {
     <>
       <audio
         ref={audioRef}
-        src={COUPLE.audioSrc}
-        autoPlay
         loop
-        preload="auto"
+        preload="none"
         playsInline
-        onCanPlay={() => {
-          if (!isPlaying && !userMutedRef.current) {
-            void tryPlay();
-          }
+        onPlay={() => {
+          hasPlayedOnceRef.current = true;
+          setHasPlayedOnce(true);
+          setIsPlaying(true);
         }}
-        onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
 
@@ -134,7 +176,9 @@ export function BackgroundMusic() {
         type="button"
         onClick={toggleMusic}
         aria-label={isPlaying ? 'Mute wedding music' : 'Play wedding music'}
-        className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 inline-flex items-center gap-2 rounded-full border border-[#B68A3E]/45 bg-[#FFFDF9]/92 px-3 py-2 sm:px-3.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-[#5C1620] shadow-[0_10px_28px_-6px_rgba(38,28,26,0.28)] backdrop-blur-md transition-all hover:bg-[#5C1620] hover:text-[#FAF6EE] cursor-pointer"
+        className={`fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 inline-flex items-center gap-2 rounded-full border border-[#B68A3E]/45 bg-[#FFFDF9]/92 px-3 py-2 sm:px-3.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-[#5C1620] shadow-[0_10px_28px_-6px_rgba(38,28,26,0.28)] backdrop-blur-md transition-all hover:bg-[#5C1620] hover:text-[#FAF6EE] cursor-pointer ${
+          !isPlaying && !hasPlayedOnce ? 'ring-2 ring-[#B68A3E]/40 ring-offset-2 ring-offset-[#FAF6EE]' : ''
+        }`}
       >
         {isPlaying ? (
           <>
@@ -149,7 +193,7 @@ export function BackgroundMusic() {
         ) : (
           <>
             <Music className="w-3.5 h-3.5" />
-            <span>Play Music</span>
+            <span>{hasPlayedOnce ? 'Play Music' : 'Tap for Music'}</span>
             <VolumeX className="w-3.5 h-3.5 opacity-60" />
           </>
         )}

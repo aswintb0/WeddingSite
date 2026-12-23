@@ -63,6 +63,7 @@ export function Gallery() {
                   src={photo.src}
                   alt={photo.alt}
                   loading="lazy"
+                  decoding="async"
                   style={{ objectPosition: photo.objectPosition || 'center center' }}
                   className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.04] ${
                     photo.objectFit === 'contain' ? 'object-contain p-2 pb-16' : 'object-cover'

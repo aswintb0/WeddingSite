@@ -162,6 +162,8 @@ export function App() {
                     <img
                       src={COUPLE.heroPortrait}
                       alt="Aravind T V and Sreelakshmi T S"
+                      fetchPriority="high"
+                      decoding="sync"
                       className="h-full w-full object-cover object-center"
                     />
                   </div>

@@ -37,7 +37,7 @@ export const COUPLE = {
   dateShort: '28 · 12 · 2026',
   muhurthamIso: '2026-12-28T09:00:00+05:30',
   domain: 'aravindwedssreelakshmi.in',
-  heroPortrait: '/images/couple-save-date-lift.jpg',
+  heroPortrait: '/images/couple-save-date-lift.webp',
   audioSrc: '/audio/wedding-song.mp3',
 };
 
@@ -53,7 +53,7 @@ export const TEMPLE_EVENT: EventInfo = {
   venueAddress: 'Poickattussery, Mekkad–Chengamanad Rd, Nedumbassery, Kerala 683585',
   mapsUrl: 'https://maps.app.goo.gl/2g6GgMJ2M3m8EhxcA',
   appleMapsUrl: 'https://maps.apple/p/u2b~GHfFLbjTj_',
-  imageSrc: '/images/venue-temple.jpg',
+  imageSrc: '/images/venue-temple.webp',
   imageAlt: 'Kurumbakkavu Temple wedding venue illustration — tap to open Google Maps',
   startIsoLocal: '20261228T090000',
   endIsoLocal: '20261228T100000',
@@ -75,7 +75,7 @@ export const MARRIAGE_EVENT: EventInfo = {
   venueAddress: 'Mekkad, Angamaly · Nedumbassery, Ernakulam, Kerala 683585',
   mapsUrl: 'https://maps.app.goo.gl/hizZrzdsc2d1tNJT7',
   appleMapsUrl: 'https://maps.apple/p/K2wGfcbu5.bFzK',
-  imageSrc: '/images/venue-marriage.jpg',
+  imageSrc: '/images/venue-marriage.webp',
   imageAlt: 'V. M. G. Hall wedding auditorium illustration — tap to open Google Maps',
   startIsoLocal: '20261228T103000',
   endIsoLocal: '20261228T143000',
@@ -97,7 +97,7 @@ export const RECEPTION_EVENT: EventInfo = {
   venueAddress: 'Chengamanad, Ernakulam, Kerala 683578',
   mapsUrl: 'https://maps.app.goo.gl/Bsfum7ZBSFciWSze9',
   appleMapsUrl: 'https://maps.apple/p/XbCQLb7WsMBEM.z',
-  imageSrc: '/images/venue-reception.jpg',
+  imageSrc: '/images/venue-reception.webp',
   imageAlt: 'A.G.M.K Hall reception venue illustration — tap to open Google Maps',
   startIsoLocal: '20261228T173000',
   endIsoLocal: '20261228T203000',
@@ -110,7 +110,7 @@ export const RECEPTION_EVENT: EventInfo = {
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'couple-paddy',
-    src: '/images/couple-save-date-paddy.jpg',
+    src: '/images/couple-save-date-paddy.webp',
     alt: 'Aravind T V and Sreelakshmi T S holding hands in a green Kerala paddy field',
     title: 'Walk With Me',
     caption: 'Hand in hand amidst Kerala’s emerald paddy fields.',
@@ -119,7 +119,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'couple-wall',
-    src: '/images/couple-save-date-wall.jpg',
+    src: '/images/couple-save-date-wall.webp',
     alt: 'Aravind T V and Sreelakshmi T S seated on a stone wall smiling at each other',
     title: 'Shared Smiles',
     caption: 'Simple moments, warm laughter, and a lifetime ahead.',
@@ -128,7 +128,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'couple-embrace',
-    src: '/images/couple-save-date-embrace.jpg',
+    src: '/images/couple-save-date-embrace.webp',
     alt: 'Sreelakshmi T S leaning affectionately over Aravind T V in traditional Kerala attire',
     title: 'Always Yours',
     caption: 'Wrapped in warmth, love, and festive grace.',
@@ -137,7 +137,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'couple-lift',
-    src: '/images/couple-save-date-lift.jpg',
+    src: '/images/couple-save-date-lift.webp',
     alt: 'Aravind T V and Sreelakshmi T S smiling closely outdoors against the sky',
     title: 'Pure Joy',
     caption: 'Counting down the days to 28 December 2026.',
@@ -146,7 +146,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'couple-hands',
-    src: '/images/couple-palms-hands.jpg',
+    src: '/images/couple-palms-hands.webp',
     alt: 'Aravind T V standing behind Sreelakshmi T S holding hands amidst Kerala palms',
     title: 'Hand in Hand',
     caption: 'Walking into forever together with the blessings of our families.',
@@ -155,7 +155,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'couple-retro-90s',
-    src: '/images/couple-retro-90s.jpg',
+    src: '/images/couple-retro-90s.webp',
     alt: 'Retro 90s film portrait of Aravind T V in a colourblock windbreaker and Sreelakshmi T S in a patterned dress',
     title: 'Retro Classic',
     caption: 'Old-school 90s charm, playful smiles, and a lifelong promise.',
@@ -164,7 +164,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'couple-kids',
-    src: '/images/couple-kids.jpg',
+    src: '/images/couple-kids.webp',
     alt: 'Childhood portrait poster reading These kids are GETTING MARRIED!',
     title: 'From Little Dreams',
     caption: 'These kids are getting married on 28 December 2026!',
