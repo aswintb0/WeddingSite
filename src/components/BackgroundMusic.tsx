@@ -6,45 +6,24 @@ export function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userMutedRef = useRef(false);
   const wasPlayingBeforeHideRef = useRef(false);
-  const audioLoadedRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [hasPlayedOnce, setHasPlayedOnce] = useState(false);
-
-  const ensureAudioSource = useCallback((audio: HTMLAudioElement) => {
-    if (!audioLoadedRef.current && !audio.getAttribute('src')) {
-      audioLoadedRef.current = true;
-      audio.setAttribute('src', COUPLE.audioSrc);
-      audio.load();
-    }
-  }, []);
 
   const tryPlay = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio || userMutedRef.current || document.hidden) return false;
-
-    ensureAudioSource(audio);
     try {
       audio.volume = 0.55;
       await audio.play();
-      setHasPlayedOnce(true);
       setIsPlaying(true);
       return true;
     } catch {
       setIsPlaying(false);
       return false;
     }
-  }, [ensureAudioSource]);
+  }, []);
 
   useEffect(() => {
-    // Defer loading the MP3 by 2.5s so hero, fonts, and images load first
-    const deferTimer = window.setTimeout(() => {
-      const audio = audioRef.current;
-      if (!audio) return;
-      ensureAudioSource(audio);
-      if (!userMutedRef.current && !document.hidden) {
-        void tryPlay();
-      }
-    }, 2500);
+    void tryPlay();
 
     const gestureEvents: Array<keyof WindowEventMap> = [
       'pointerdown',
@@ -57,24 +36,13 @@ export function BackgroundMusic() {
 
     const unlockOnGesture = () => {
       if (userMutedRef.current || document.hidden) return;
-      const audio = audioRef.current;
-      if (!audio) return;
-
-      // Load and start synchronously inside user activation (required for iOS/Android)
-      ensureAudioSource(audio);
-      audio.volume = 0.55;
-      audio
-        .play()
-        .then(() => {
-          setHasPlayedOnce(true);
-          setIsPlaying(true);
+      void tryPlay().then((started) => {
+        if (started) {
           for (const ev of gestureEvents) {
             window.removeEventListener(ev, unlockOnGesture);
           }
-        })
-        .catch(() => {
-          // Browser requires a direct tap/click activation; keep listening
-        });
+        }
+      });
     };
 
     const pauseForBackground = () => {
@@ -117,7 +85,6 @@ export function BackgroundMusic() {
     window.addEventListener('focus', resumeIfReturned);
 
     return () => {
-      window.clearTimeout(deferTimer);
       for (const ev of gestureEvents) {
         window.removeEventListener(ev, unlockOnGesture);
       }
@@ -127,7 +94,7 @@ export function BackgroundMusic() {
       window.removeEventListener('blur', pauseForBackground);
       window.removeEventListener('focus', resumeIfReturned);
     };
-  }, [ensureAudioSource, tryPlay]);
+  }, [tryPlay]);
 
   const toggleMusic = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
@@ -150,18 +117,17 @@ export function BackgroundMusic() {
     <>
       <audio
         ref={audioRef}
+        src={COUPLE.audioSrc}
+        autoPlay
         loop
-        preload="none"
+        preload="auto"
         playsInline
         onCanPlay={() => {
           if (!isPlaying && !userMutedRef.current && !document.hidden) {
             void tryPlay();
           }
         }}
-        onPlay={() => {
-          setHasPlayedOnce(true);
-          setIsPlaying(true);
-        }}
+        onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
 
@@ -169,9 +135,7 @@ export function BackgroundMusic() {
         type="button"
         onClick={toggleMusic}
         aria-label={isPlaying ? 'Mute wedding music' : 'Play wedding music'}
-        className={`fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 inline-flex items-center gap-2 rounded-full border border-[#B68A3E]/45 bg-[#FFFDF9]/92 px-3 py-2 sm:px-3.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-[#5C1620] shadow-[0_10px_28px_-6px_rgba(38,28,26,0.28)] backdrop-blur-md transition-all hover:bg-[#5C1620] hover:text-[#FAF6EE] cursor-pointer ${
-          !isPlaying && !hasPlayedOnce ? 'ring-2 ring-[#B68A3E]/40 ring-offset-2 ring-offset-[#FAF6EE]' : ''
-        }`}
+        className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 inline-flex items-center gap-2 rounded-full border border-[#B68A3E]/45 bg-[#FFFDF9]/92 px-3 py-2 sm:px-3.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-[#5C1620] shadow-[0_10px_28px_-6px_rgba(38,28,26,0.28)] backdrop-blur-md transition-all hover:bg-[#5C1620] hover:text-[#FAF6EE] cursor-pointer"
       >
         {isPlaying ? (
           <>
@@ -186,7 +150,7 @@ export function BackgroundMusic() {
         ) : (
           <>
             <Music className="w-3.5 h-3.5" />
-            <span>{hasPlayedOnce ? 'Play Music' : 'Tap for Music'}</span>
+            <span>Play Music</span>
             <VolumeX className="w-3.5 h-3.5 opacity-60" />
           </>
         )}
