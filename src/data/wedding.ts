@@ -127,12 +127,12 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     objectPosition: 'center 18%',
   },
   {
-    id: 'couple-vintage-car',
-    src: '/images/couple-vintage-car.jpg',
-    alt: 'Vintage 90s film-style portrait of Aravind T V and Sreelakshmi T S in front of a classic car and Kerala home',
-    title: 'Timeless Retro',
-    caption: 'Old-school Kerala charm, classic style, and a lifelong promise.',
-    tag: 'Vintage Vibe',
+    id: 'couple-retro-90s',
+    src: '/images/couple-retro-90s.jpg',
+    alt: 'Retro 90s film portrait of Aravind T V in a colourblock windbreaker and Sreelakshmi T S in a patterned dress',
+    title: 'Retro Classic',
+    caption: 'Old-school 90s charm, playful smiles, and a lifelong promise.',
+    tag: '90s Vibe',
     objectPosition: 'center 15%',
   },
   {

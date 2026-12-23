@@ -209,9 +209,9 @@ export function App() {
           <div
             className={`mt-8 ${
               showReception ? 'max-w-4xl' : 'max-w-2xl'
-            } mx-auto rounded-2xl border border-[#B68A3E]/30 bg-[#FFFDF9]/90 px-4 py-3.5 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-3.5 text-center md:text-left shadow-sm`}
+            } mx-auto rounded-2xl border border-[#B68A3E]/30 bg-[#FFFDF9]/90 px-5 py-4 sm:px-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 md:gap-3.5 text-left shadow-sm`}
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#5C1620] text-xs font-bold text-[#FAF6EE]">
                 01
               </span>
@@ -225,7 +225,7 @@ export function App() {
 
             <span className="hidden md:block h-px flex-1 bg-[#B68A3E]/35 mx-1" />
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5 border-t border-[#B68A3E]/15 pt-3 md:border-t-0 md:pt-0">
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#8C6223] text-xs font-bold text-[#FAF6EE]">
                 02
               </span>
@@ -241,7 +241,7 @@ export function App() {
               <>
                 <span className="hidden md:block h-px flex-1 bg-[#B68A3E]/35 mx-1" />
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3.5 border-t border-[#B68A3E]/15 pt-3 md:border-t-0 md:pt-0">
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#261C1A] text-xs font-bold text-[#F6DFB0]">
                     03
                   </span>
