@@ -92,18 +92,18 @@ export const RECEPTION_EVENT: EventInfo = {
   title: 'Wedding Reception',
   subtitle: 'An evening of music, warmth & blessings',
   dateLabel: 'Monday, 28 Dec 2026',
-  timeLabel: '5:30 PM – 8:30 PM',
+  timeLabel: '6:00 PM – 8:30 PM',
   venueName: 'A.G.M.K Hall',
   venueAddress: 'Chengamanad, Ernakulam, Kerala 683578',
   mapsUrl: 'https://maps.app.goo.gl/Bsfum7ZBSFciWSze9',
   appleMapsUrl: 'https://maps.apple/p/XbCQLb7WsMBEM.z',
   imageSrc: '/images/venue-reception.webp',
   imageAlt: 'A.G.M.K Hall reception venue illustration — tap to open Google Maps',
-  startIsoLocal: '20261228T173000',
+  startIsoLocal: '20261228T180000',
   endIsoLocal: '20261228T203000',
   calendarTitle: 'Wedding Reception — Aravind T V & Sreelakshmi T S',
   calendarDetails:
-    'Evening Wedding Reception (5:30 PM – 8:30 PM) at A.G.M.K Hall, Chengamanad. Google Maps: https://maps.app.goo.gl/Bsfum7ZBSFciWSze9 | Apple Maps: https://maps.apple/p/XbCQLb7WsMBEM.z',
+    'Evening Wedding Reception (6:00 PM – 8:30 PM) at A.G.M.K Hall, Chengamanad. Google Maps: https://maps.app.goo.gl/Bsfum7ZBSFciWSze9 | Apple Maps: https://maps.apple/p/XbCQLb7WsMBEM.z',
   accentTheme: 'evening',
 };
 

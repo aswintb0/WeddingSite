@@ -271,7 +271,7 @@ export function App() {
                   </span>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#261C1A]">
-                      5:30 – 8:30 PM
+                      6:00 – 8:30 PM
                     </p>
                     <p className="text-xs text-[#6E574E]">Reception · A.G.M.K Hall</p>
                   </div>
