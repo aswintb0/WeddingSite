@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Lock } from 'lucide-react';
 import { COUPLE } from '../data/wedding';
 
 interface TimeLeft {
@@ -6,20 +7,15 @@ interface TimeLeft {
   hours: number;
   minutes: number;
   seconds: number;
-  status: 'upcoming' | 'today' | 'completed';
+  locked: boolean;
 }
 
 function getTimeLeft(): TimeLeft {
   const target = new Date(COUPLE.muhurthamIso).getTime();
-  const now = Date.now();
-  const diff = target - now;
+  const diff = target - Date.now();
 
   if (diff <= 0) {
-    const endOfWeddingDay = new Date('2026-12-28T23:59:59+05:30').getTime();
-    if (now <= endOfWeddingDay) {
-      return { days: 0, hours: 0, minutes: 0, seconds: 0, status: 'today' };
-    }
-    return { days: 0, hours: 0, minutes: 0, seconds: 0, status: 'completed' };
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, locked: true };
   }
 
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -27,7 +23,7 @@ function getTimeLeft(): TimeLeft {
   const minutes = Math.floor((diff / (1000 * 60)) % 60);
   const seconds = Math.floor((diff / 1000) % 60);
 
-  return { days, hours, minutes, seconds, status: 'upcoming' };
+  return { days, hours, minutes, seconds, locked: false };
 }
 
 export function Countdown() {
@@ -40,19 +36,19 @@ export function Countdown() {
     return () => window.clearInterval(id);
   }, []);
 
-  if (timeLeft.status === 'today') {
+  if (timeLeft.locked) {
     return (
-      <div className="inline-flex items-center gap-2 rounded-full bg-[#5C1620] px-5 py-2.5 text-sm font-medium text-[#FAF6EE] shadow-md">
-        <span className="h-2 w-2 rounded-full bg-[#F5B841] animate-pulse" />
-        Today is the Auspicious Wedding Day!
-      </div>
-    );
-  }
-
-  if (timeLeft.status === 'completed') {
-    return (
-      <div className="inline-flex items-center gap-2 rounded-full border border-[#B68A3E]/40 bg-[#FFFDF9] px-5 py-2 text-sm font-medium text-[#5C1620]">
-        Married on 28 December 2026 · With Gratitude &amp; Love
+      <div className="max-w-md mx-auto rounded-2xl border border-[#B68A3E]/40 bg-gradient-to-b from-[#5C1620] to-[#430F17] px-6 py-5 text-center text-[#FAF6EE] shadow-lg">
+        <div className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E8C57B]/40 bg-[#FAF6EE]/10 px-4 py-1.5 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#F7DFB0]">
+          <Lock className="w-4 h-4 text-[#E8C57B]" />
+          <span>LOCKED FOR LIFETIME</span>
+        </div>
+        <p className="mt-3 font-serif-display text-xl sm:text-2xl font-semibold text-white">
+          Officially Off the Market!
+        </p>
+        <p className="mt-1 text-xs sm:text-sm text-[#F3E4CC]/85">
+          Deal sealed on 28 Dec 2026 · Zero return policy · No refunds or exchanges!
+        </p>
       </div>
     );
   }
@@ -65,20 +61,25 @@ export function Countdown() {
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
-      {units.map((u) => (
-        <div
-          key={u.label}
-          className="card-editorial rounded-2xl px-2 py-3 sm:py-4 text-center"
-        >
-          <div className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#5C1620] leading-none tabular-nums">
-            {String(u.value).padStart(2, '0')}
+    <>
+      <p className="text-[11px] uppercase tracking-[0.24em] text-[#8C6223] font-semibold mb-4">
+        Counting Down to the Auspicious Muhurtham
+      </p>
+      <div className="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+        {units.map((u) => (
+          <div
+            key={u.label}
+            className="card-editorial rounded-2xl px-2 py-3 sm:py-4 text-center"
+          >
+            <div className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#5C1620] leading-none tabular-nums">
+              {String(u.value).padStart(2, '0')}
+            </div>
+            <div className="mt-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#7A635A] font-medium">
+              {u.label}
+            </div>
           </div>
-          <div className="mt-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#7A635A] font-medium">
-            {u.label}
-          </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+    </>
   );
 }

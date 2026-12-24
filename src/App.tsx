@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Calendar, Check, Copy, Heart, MapPin, Share2, Sparkles } from 'lucide-react';
+import {
+  Calendar,
+  Check,
+  Copy,
+  Heart,
+  HeartHandshake,
+  MapPin,
+  Share2,
+  Sparkles,
+} from 'lucide-react';
 import {
   COUPLE,
   MARRIAGE_EVENT,
@@ -84,6 +93,9 @@ export function App() {
           </a>
           <a href="#moments" className="hover:text-[#5C1620] transition-colors">
             Moments
+          </a>
+          <a href="#wishes" className="hover:text-[#5C1620] transition-colors">
+            Send Wishes
           </a>
           <a href="#blessings" className="hover:text-[#5C1620] transition-colors">
             Share Invite
@@ -178,12 +190,23 @@ export function App() {
               </div>
             </div>
 
-            {/* Countdown Strip inside Hero */}
+            {/* Countdown Strip & Quick Send Wishes CTA inside Hero */}
             <div className="mt-10 pt-8 border-t border-[#B68A3E]/20 text-center">
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#8C6223] font-semibold mb-4">
-                Counting Down to the Auspicious Muhurtham
-              </p>
               <Countdown />
+              <div className="mt-6">
+                <a
+                  href="#wishes"
+                  onClick={() => {
+                    window.setTimeout(() => {
+                      document.getElementById('wish-message')?.focus({ preventScroll: true });
+                    }, 500);
+                  }}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#B68A3E]/45 bg-[#FFFDF9] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#5C1620] shadow-sm transition-all hover:bg-[#5C1620] hover:text-[#FAF6EE]"
+                >
+                  <HeartHandshake className="w-4 h-4" />
+                  <span>Send Your Wishes</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
