@@ -201,9 +201,9 @@ export function App() {
                       document.getElementById('wish-message')?.focus({ preventScroll: true });
                     }, 500);
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#B68A3E]/45 bg-[#FFFDF9] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#5C1620] shadow-sm transition-all hover:bg-[#5C1620] hover:text-[#FAF6EE]"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#5C1620] px-7 py-3.5 text-sm sm:text-base font-semibold text-[#FAF6EE] shadow-md transition-all hover:bg-[#491018] active:scale-[0.99]"
                 >
-                  <HeartHandshake className="w-4 h-4" />
+                  <HeartHandshake className="w-5 h-5 text-[#E8C57B]" />
                   <span>Send Your Wishes</span>
                 </a>
               </div>
