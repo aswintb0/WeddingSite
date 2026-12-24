@@ -32,6 +32,8 @@ export function BackgroundMusic() {
       'touchend',
       'click',
       'keydown',
+      'scroll',
+      'wheel',
     ];
 
     const unlockOnGesture = () => {

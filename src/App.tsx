@@ -6,6 +6,7 @@ import {
   RECEPTION_EVENT,
   TEMPLE_EVENT,
   isReceptionRoute,
+  isWishesRoute,
 } from './data/wedding';
 import { BackgroundMusic } from './components/BackgroundMusic';
 import { Countdown } from './components/Countdown';
@@ -17,9 +18,15 @@ import {
   OrnateDivider,
 } from './components/KeralaMotifs';
 import { MobileDock } from './components/MobileDock';
+import { SendWishes } from './components/SendWishes';
 import { VenueCard } from './components/VenueCard';
+import { WishesPage } from './components/WishesPage';
 
 export function App() {
+  if (isWishesRoute(window.location.pathname)) {
+    return <WishesPage />;
+  }
+
   const showReception = isReceptionRoute(window.location.pathname);
   const [copied, setCopied] = useState(false);
 
@@ -270,6 +277,9 @@ export function App() {
 
         {/* GALLERY SECTION */}
         <Gallery />
+
+        {/* SEND WISHES SECTION */}
+        <SendWishes />
 
         {/* BLESSINGS & SHARE FOOTER */}
         <section id="blessings" className="max-w-3xl mx-auto px-4 sm:px-6 pt-4 pb-14">

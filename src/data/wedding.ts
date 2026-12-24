@@ -185,6 +185,11 @@ export function isReceptionRoute(pathname: string): boolean {
   return normalized === '/w&r' || normalized === '/wr' || normalized === '/w-r';
 }
 
+export function isWishesRoute(pathname: string): boolean {
+  const normalized = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  return normalized === '/wishes';
+}
+
 export function buildGoogleCalendarUrl(event: EventInfo): string {
   const params = new URLSearchParams({
     action: 'TEMPLATE',
